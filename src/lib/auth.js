@@ -20,7 +20,12 @@ async function getDb() {
   }
 
   if (!globalForMongo._caterproMongoPromise) {
-    globalForMongo._caterproMongoPromise = globalForMongo._caterproMongoClient.connect();
+    globalForMongo._caterproMongoPromise = globalForMongo._caterproMongoClient
+      .connect()
+      .catch((err) => {
+        globalForMongo._caterproMongoPromise = undefined;
+        throw err;
+      });
   }
 
   const client = await globalForMongo._caterproMongoPromise;
@@ -28,29 +33,45 @@ async function getDb() {
 }
 
 const db = await getDb();
-const ISSUER = process.env.BETTER_AUTH_URL;
-const trustedOrigins = [
-  ISSUER,
-  process.env.NODE_ENV !== "production" ? "http://localhost:3000" : null,
-].filter(Boolean);
+
+const ISSUER = (
+  process.env.BETTER_AUTH_URL ||
+  process.env.AUTH_URL ||
+  "https://caterpro-client-ashy.vercel.app"
+).replace(/\/+$/, "");
+
+const trustedOrigins = Array.from(
+  new Set(
+    [
+      ISSUER,
+      "https://caterpro-client-ashy.vercel.app",
+      process.env.CLIENT_URL?.replace(/\/+$/, ""),
+      process.env.NODE_ENV !== "production" ? "http://localhost:3000" : null,
+    ].filter(Boolean)
+  )
+);
 
 export const auth = betterAuth({
   baseURL: ISSUER,
   secret: process.env.BETTER_AUTH_SECRET,
   database: mongodbAdapter(db),
   trustedOrigins,
-  emailAndPassword: { enabled: true, minPasswordLength: 8, maxPasswordLength: 64 },
-  socialProviders: process.env.GOOGLE_CLIENT_ID
-    ? {
-        google: {
-          clientId: process.env.GOOGLE_CLIENT_ID,
-          clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-        },
-      }
-    : {},
+  emailAndPassword: {
+    enabled: true,
+    minPasswordLength: 8,
+    maxPasswordLength: 64,
+  },
+  socialProviders:
+    process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+      ? {
+          google: {
+            clientId: process.env.GOOGLE_CLIENT_ID,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+          },
+        }
+      : {},
   user: {
     additionalFields: {
-      // input:false => nobody can set role/status from the browser (no self-assigned Manager/Admin)
       role: { type: "string", defaultValue: "customer", input: false },
       status: { type: "string", defaultValue: "active", input: false },
       phone: { type: "string", required: false },
