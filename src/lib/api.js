@@ -1,6 +1,10 @@
 import { authClient } from "./auth-client";
 
-const BASE = process.env.NEXT_PUBLIC_API_URL;
+const BASE = (
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:5000/api"
+).replace(/\/+$/, "");
+
 let cache = { token: null, at: 0 };
 
 export const clearToken = () => { cache = { token: null, at: 0 }; };
