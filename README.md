@@ -1,11 +1,11 @@
 # CaterPro — Catering Service Management Platform
 
-**Live site:** https://your-client.vercel.app
+**Live site:** https://caterpro-client-ashy.vercel.app
 ** Server API:** https://caterpro-server-2up9.onrender.com
 **Git rep Client:https://github.com/shamimreja-dev/caterpro-client
 **Git rep Server:https://github.com/shamimreja-dev/caterpro-server
 **Admin:admin@caterpro.com password:Admin@123
-**Manager:manager@caterpro.com password:MentorLagbe@123 
+**Manager:manager@caterpro.com password:Manager123 
 
 ## Purpose
 CaterPro connects customers with catering businesses. Customers browse fixed per-person
