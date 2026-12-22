@@ -20,9 +20,10 @@ export default function ContactPage() {
         <h1 className="text-4xl font-bold text-wine-900">Talk to us</h1>
         <p className="mt-3 text-ink/70">Questions about a booking, payment or becoming a catering partner? Send a message.</p>
         <ul className="mt-8 space-y-4 text-sm">
-          <li className="flex gap-3"><MapPin className="h-5 w-5 text-wine-700" />House 12, Road 5, Dhanmondi, Dhaka 1209</li>
-          <li className="flex gap-3"><Phone className="h-5 w-5 text-wine-700" />+880 1700-000000</li>
-          <li className="flex gap-3"><Mail className="h-5 w-5 text-wine-700" />hello@caterpro.com</li>
+          <li className="flex gap-3"><MapPin className="h-5 w-5 text-wine-700" />Haripur, Thakurgaon, Rangpur
+</li>
+          <li className="flex gap-3"><Phone className="h-5 w-5 text-wine-700" />+880 9638244779</li>
+          <li className="flex gap-3"><Mail className="h-5 w-5 text-wine-700" />mdshamimreza230@gmail.com</li>
         </ul>
       </div>
       <form onSubmit={submit} className="card space-y-4 p-6 lg:col-span-3">
